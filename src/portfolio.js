@@ -5,8 +5,8 @@ export const profile = {
   email: 'tanishktiwari0101@gmail.com',   // confirmed spelling: tiwari (the old live site had a "tiwati" typo)
   linkedin: 'https://www.linkedin.com/in/tanishk-tiwari-83486a287/',
   github: 'https://github.com/tanishk001-ai',
-  resume: '/resume.pdf',                  // TODO(VERIFY): add the resume PDF at public/resume.pdf. The file is not in the repo yet, so this link 404s until it is.
-  umamiId: '',                            // Umami website ID for this site. Analytics stays off while empty.
+  resume: '/resume.pdf',                  // file lives at public/resume.pdf
+  umamiId: 'e0ab79df-f23f-4363-a7f2-26ad07c77f57',   // Umami website ID for this site (public by design)
   subline: 'CS undergrad at VIT Bhopal. I turn product and user data into decisions, and ship the code. Open to PM roles.',
   graduating: 'Graduating May 2027',
   availability: 'Open to internships and full time roles from January 2027.',
