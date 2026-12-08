@@ -108,8 +108,8 @@ export default function App() {
       <p className="subline">{profile.subline}</p>
       <div className="btns">
         <a className="btn solid" href="#work" onClick={e => { e.preventDefault(); go('work') }}>See work</a>
-        <a className="btn" href={profile.resume} {...ext}>Resume</a>
-        <a className="btn" href={`mailto:${profile.email}`}>Email</a>
+        <a className="btn" href={profile.resume} {...ext} data-umami-event="resume_click">Resume</a>
+        <a className="btn" href={`mailto:${profile.email}`} data-umami-event="email_click">Email</a>
       </div>
       <p className="small">{profile.graduating}</p></>)
     if (b.id === 'work') return <><h2>Work</h2><p>Case studies first, then everything else I have built.</p></>
@@ -117,10 +117,10 @@ export default function App() {
     return (<>
       <h2>Let’s talk</h2><p>{profile.availability}</p>
       <div className="btns">
-        <a className="btn solid" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a className="btn" href={profile.linkedin} {...ext}>LinkedIn</a>
-        <a className="btn" href={profile.github} {...ext}>GitHub</a>
-        <a className="btn" href={profile.resume} {...ext}>Resume PDF</a>
+        <a className="btn solid" href={`mailto:${profile.email}`} data-umami-event="email_click">{profile.email}</a>
+        <a className="btn" href={profile.linkedin} {...ext} data-umami-event="linkedin_click">LinkedIn</a>
+        <a className="btn" href={profile.github} {...ext} data-umami-event="github_click">GitHub</a>
+        <a className="btn" href={profile.resume} {...ext} data-umami-event="resume_click">Resume PDF</a>
       </div></>)
   }
 
@@ -129,7 +129,7 @@ export default function App() {
     <header className="top">
       <a className="brand" href="#top" onClick={e => { e.preventDefault(); go('hero') }}>{profile.name}</a>
       <nav className="links">{['work', 'about', 'contact'].map(id => <a key={id} href={`#${id}`} onClick={e => { e.preventDefault(); go(id) }}>{LABEL[id]}</a>)}</nav>
-      <a className="btn solid sm" href={`mailto:${profile.email}`}>Email</a>
+      <a className="btn solid sm" href={`mailto:${profile.email}`} data-umami-event="email_click">Email</a>
     </header>
     <aside className="side" style={{ opacity: phase === 'done' ? 1 : 0 }}>{blocks.map(b => <button key={b.id} className={active.id === b.id ? 'on' : ''} onClick={() => go(b.id)} aria-label={LABEL[b.id]}><i /><span>{LABEL[b.id]}</span></button>)}</aside>
 

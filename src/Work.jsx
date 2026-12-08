@@ -18,7 +18,7 @@ function Case({ c, i, hidden }) {
         <dt>Result</dt><dd>{c.result}</dd>
       </dl>
       {c.stack.length > 0 && <ul className="tags">{c.stack.map(t => <li key={t}>{t}</li>)}</ul>}
-      {c.links?.map(([t, u]) => <a key={u} className="cta" href={u} {...ext}>{t} ↗</a>)}
+      {c.links?.map(([t, u]) => <a key={u} className="cta" href={u} {...ext} data-umami-event="project_click" data-umami-event-project={c.id}>{t} ↗</a>)}
     </article>
   )
 }
@@ -42,7 +42,7 @@ export function Work() {
         {rows.map(r => (
           <li key={r.id} hidden={off(r.cats)} data-reveal>
             <div className="rname">
-              {r.url ? <a href={r.url} {...ext}>{r.name} <span aria-hidden="true">↗</span></a> : <span>{r.name}</span>}
+              {r.url ? <a href={r.url} {...ext} data-umami-event="project_click" data-umami-event-project={r.id}>{r.name} <span aria-hidden="true">↗</span></a> : <span>{r.name}</span>}
               {r.badge && <em>{r.badge}</em>}
             </div>
             <p>{r.text}</p>

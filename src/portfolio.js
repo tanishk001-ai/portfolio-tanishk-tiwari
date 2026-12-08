@@ -5,10 +5,11 @@ export const profile = {
   email: 'tanishktiwari0101@gmail.com',   // confirmed spelling: tiwari (the old live site had a "tiwati" typo)
   linkedin: 'https://www.linkedin.com/in/tanishk-tiwari-83486a287/',
   github: 'https://github.com/tanishk001-ai',
-  resume: '/resume.pdf',                  // TODO(VERIFY): add the resume PDF at public/resume.pdf — the file is not in the repo yet, so this link 404s until it is.
-  subline: 'CS undergrad at VIT Bhopal. I turn product and user data into decisions, and ship the code. Open to PM internships.',
+  resume: '/resume.pdf',                  // TODO(VERIFY): add the resume PDF at public/resume.pdf. The file is not in the repo yet, so this link 404s until it is.
+  umamiId: '',                            // Umami website ID for this site. Analytics stays off while empty.
+  subline: 'CS undergrad at VIT Bhopal. I turn product and user data into decisions, and ship the code. Open to PM roles.',
   graduating: 'Graduating May 2027',
-  availability: 'Open for internships now, full-time from May 2027.',
+  availability: 'Open to internships and full time roles from January 2027.',
 }
 
 export const chips = ['All', 'Client work', 'Product analysis', 'AI & data', 'Hackathons']
@@ -20,8 +21,8 @@ export const cases = [
     title: 'Shiv Gayatri Core',
     meta: 'Freelance Software Architect & Developer · May 2026 to present',
     problem: 'A construction and real estate client in Bhopal ran land, sales, rental, construction and accounting on scattered tools.',
-    did: 'Gathered requirements, scoped a 6-module offline Windows suite on a SQL data model, built a bank-statement tool that sorts transactions under accounting heads, and migrated 29 properties plus a 106-plot colony dataset.',
-    result: "Live on the client's hardware since July 2026, 250+ automated tests, a seventh module in progress.",
+    did: 'Gathered requirements, scoped a 6-module offline Windows suite on a SQL data model, built a bank-statement tool that sorts transactions under accounting heads, and migrated 29 properties plus a 106-plot colony dataset. Kept it offline so client data stays on their machines.',
+    result: "Live on the client's hardware since July 2026. Other builders now use it too and moved their primary entries and ledgers off Tally. 250+ automated tests. An Android version and a seventh module are on the roadmap.",
     metrics: [['6', 'modules'], ['29', 'properties migrated'], ['106', 'plot colony dataset'], ['250+', 'automated tests']],
     stack: ['PyQt6', 'SQLAlchemy', 'SQLite', 'PyInstaller'],
   },
@@ -40,23 +41,22 @@ export const cases = [
     id: 'ops', cats: ['AI & data'],
     title: 'Restaurant Ops Copilot',
     meta: 'Approved, Swiggy Builders Club',
-    problem: 'Guesswork ordering drives 15 to 25% food-cost waste.',
-    did: 'Built an XGBoost demand forecast, BOM explosion, shortfall diff, and a Swiggy Instamart draft cart through a planner-verifier loop, with a human approval gate before anything is ordered.',
-    result: '13.5% MAPE backtested on 58 days over 15 months, 94 tests across 9 suites.',
-    metrics: [['13.5%', 'MAPE, backtested'], ['58', 'days over 15 months'], ['94', 'tests, 9 suites']],
-    stack: ['Python', 'FastAPI', 'XGBoost', 'Claude API', 'PostgreSQL', 'pgvector', 'Docker'],
-    links: [['GitHub', 'https://github.com/tanishk001-ai/restaurant-ops-copilot']],
+    problem: "Restaurants guess tomorrow's raw material orders dish by dish, so they over or under order.",
+    did: 'Built an XGBoost demand forecast, recipe based raw material needs and a draft replenishment cart through a planner and verifier loop: a Gemini planner drafts the cart, deterministic Python checks it against 6 hard rules with up to 3 tries, and a person approves before anything is placed. Prototyped against a mock MCP server so one flag switches to the live API.',
+    result: '13.5% MAPE on the busiest dishes, 58 day backtest on synthetic order history. 100+ tests, 5 prompt injection attacks blocked, 8 scenario eval.',
+    metrics: [['13.5%', 'MAPE, busiest dishes'], ['100+', 'tests'], ['5', 'injection attacks blocked']],
+    stack: ['Python', 'FastAPI', 'XGBoost', 'Gemini', 'PostgreSQL', 'Built with Claude Code'],
   },
   {
     id: 'gng', cats: ['Client work'],
     title: 'Green And Grains Inventory System',
     meta: 'Software Development & Systems Intern, Vishalya Foods and Farms · Jan to Jul 2026',
-    problem: 'A perishable vegetable business lost value through shrinkage and sorting degradation, with D2C and B2B sales tracked by hand in spreadsheets.',
-    did: 'Built an inventory system from scratch tracking intake, storage, shrinkage and sales by channel.',
-    result: 'One data-driven view of stock and channel performance replacing spreadsheets.',
+    problem: 'A perishable produce business lost value through shrinkage and sorting degradation across its supply chain.',
+    did: 'Ran root cause analysis on product loss at each stage, worked with the founder, hub, logistics and operations managers and delivery staff, turned the findings into a requirements spec, then built the inventory system tracking intake, storage, shrinkage and D2C and B2B sales.',
+    result: 'Replaced their existing system with one view of stock and channel performance. Used daily across the procurement team.',
     metrics: [],
     stack: [],
-    // TODO(VERIFY): "internship" vs founder/operator framing. Do NOT call this a "procurement system".
+    // TODO(VERIFY): "internship" vs founder/operator framing.
     // TODO(VERIFY): add the internship certificate link from the resume (in `links`).
   },
 ]
@@ -67,8 +67,8 @@ export const rows = [
     text: '18-page teardown of a live consultation marketplace (Seeker vs Learner segmentation, monetization, features, success metrics) plus a working Consult/Learn prototype.' },
   { id: 'unpacked', name: 'Unpacked', badge: 'Build What Moves India', cats: ['Product analysis', 'Hackathons'], tags: ['Consumer', 'EN/HI'], url: 'https://github.com/tanishk001-ai/property-tax-unpacked',
     text: 'Property tax bill explainer with a line-by-line breakdown, rebate detection, per-line dispute flow and an English/Hindi toggle.' },
-  { id: 'buzztrk', name: 'BuzzTrk', cats: ['AI & data'], tags: ['Personal finance', 'PDF parsing'], url: 'https://github.com/tanishk001-ai/buzztrk',
-    text: 'Personal-finance visibility for first-time earners in India: client-side bank-statement PDF parsing, UPI narration cleanup, auto-categorisation, budgets.' },
+  { id: 'buzztrk', name: 'BuzzTrk', cats: ['AI & data'], tags: ['Personal finance', 'Live'], url: 'https://buzztrk.vercel.app',
+    text: 'A money app for first earners in India. Live on the web.' },
   { id: 'wc', name: 'WC Fever 2026', cats: ['AI & data'], tags: ['Flask', 'React', 'XGBoost'], url: 'https://github.com/tanishk001-ai/wc_fever_2026',
     // TODO(VERIFY): add the Live link URL for WC Fever 2026.
     text: 'Live World Cup analytics dashboard with xG shot maps, group standings, a live bracket and an XGBoost match predictor.' },
@@ -79,8 +79,7 @@ export const rows = [
   { id: 'fabrik', name: 'FABRIK Design2Code', badge: '1st place, 1,000+ entries', cats: ['Hackathons'], tags: ['Frontend'], url: 'https://github.com/tanishk001-ai/fabrik-design2code',
     text: 'Brutalist industrial studio UI.' },
   { id: 'ty', name: 'TravelYatri', badge: 'Co-founded 2023 to 2024', cats: ['Product analysis'], tags: ['Co-founder', 'Product'],
-    // TODO(VERIFY): any user/trip numbers. None confirmed, so this row says what was learned instead.
-    text: 'A Gen Z travel platform for college students. I owned the roadmap, user research and prioritisation, and learned the gap between a good idea and a working product.' },
+    text: 'A travel platform for college students. Took it from zero to INR 2 lakh in revenue, built the full stack product and ran 30+ group trips for 150+ paying travellers over 6 months. Ran go to market through partnerships with 4 to 5 college societies, grew traffic from 0 to 10,000+ viewers and managed a traveller community of around 500 people.' },
   { id: 'resume', name: 'Smart Resume Generator', cats: [], tags: ['React', 'Vite', 'Supabase'], url: 'https://github.com/tanishk001-ai/smartresume-generator',
     text: 'ATS-friendly resume builder.' },
 ]
