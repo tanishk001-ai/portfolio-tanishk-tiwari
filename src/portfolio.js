@@ -40,9 +40,9 @@ export const cases = [
   {
     id: 'ops', cats: ['AI & data'],
     title: 'Restaurant Ops Copilot',
-    meta: 'Approved, Swiggy Builders Club',
+    meta: 'Agentic AI with verification',
     problem: "Restaurants guess tomorrow's raw material orders dish by dish, so they over or under order.",
-    did: 'Built an XGBoost demand forecast, recipe based raw material needs and a draft replenishment cart through a planner and verifier loop: a Gemini planner drafts the cart, deterministic Python checks it against 6 hard rules with up to 3 tries, and a person approves before anything is placed. Prototyped against a mock MCP server so one flag switches to the live API.',
+    did: 'Built an XGBoost demand forecast, recipe based raw material needs and a draft replenishment cart through a planner and verifier loop: a Gemini planner drafts the cart, deterministic Python checks it against 6 hard rules with up to 3 tries, and a person approves before anything is placed. Ordering runs against a mock server I wrote.',
     result: '13.5% MAPE on the busiest dishes, 58 day backtest on synthetic order history. 100+ tests, 5 prompt injection attacks blocked, 8 scenario eval.',
     metrics: [['13.5%', 'MAPE, busiest dishes'], ['100+', 'tests'], ['5', 'injection attacks blocked']],
     stack: ['Python', 'FastAPI', 'XGBoost', 'Gemini', 'PostgreSQL', 'Built with Claude Code'],
